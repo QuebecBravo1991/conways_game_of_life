@@ -7,7 +7,6 @@ import (
 )
 
 func main() {
-
 	width := 5
 	height := 5
 
@@ -27,8 +26,69 @@ func cycle(grid [][]int, cycle_num int) {
 	sim_cycle(grid)
 }
 
+// Rules:
+//
+// Underpopulation
+//
+// Alive cell with < 2 neighbors → dies
+//
+// Survival
+//
+// Alive cell with 2 or 3 neighbors → lives
+//
+// Overpopulation
+//
+// Alive cell with > 3 neighbors → dies
+//
+// Reproduction
+//
+// Dead cell with exactly 3 neighbors → becomes alive
+
 func sim_cycle(grid [][]int) {
 	// new_grid := generate_grid(len(grid), len(grid[0]))
+	
+	for y := range grid {
+		for x := range grid[y] {
+			// num_neighbor = get_num_neighbor(grid, y, x)
+		}
+	}
+}
+
+func get_num_neighbor(grid [][]int, y int, x int) int {
+	count := 0
+
+	if y - 1 >= 0 {
+		if grid[y - 1][x] == 1 {
+			count ++
+		} 
+		if x - 1 >= 0 && grid[y - 1][x - 1] == 1 {
+			count ++	
+		}
+		if x + 1 < len(grid[y - 1]) && grid[y - 1][x + 1] == 1 {
+			count ++
+		}
+	}
+
+	if y + 1 < len(grid) {
+		if grid[y + 1][x] == 1 {
+			count ++
+		} 
+		if x - 1 >= 0 && grid[y + 1][x - 1] == 1 {
+			count ++	
+		}
+		if x + 1 < len(grid[y + 1]) && grid[y + 1][x + 1] == 1 {
+			count ++
+		}
+	}
+
+	if x - 1 >= 0 && grid[y][x - 1] == 1 {
+		count ++	
+	}
+	if x + 1 < len(grid[y]) && grid[y][x + 1] == 1 {
+		count ++
+	}
+
+	return count
 }
 
 func generate_grid(h int, w int) [][]int {
