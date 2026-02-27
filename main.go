@@ -51,7 +51,15 @@ func print_grid(grid [][]int, cycle_num int) {
 	fmt.Print("\033[s")
 	
 	for i := range grid {
-			fmt.Println(grid[i])
+		for j := range grid[i] {
+			if grid[i][j] == 1 {
+				fmt.Printf("\033[32m%d\033[0m ", grid[i][j])
+			} else {
+
+				fmt.Printf("\033[31m%d\033[0m ", grid[i][j])
+			}
+		}
+		fmt.Println()
 	}
 	
 	fmt.Println("Cycle:", cycle_num)
