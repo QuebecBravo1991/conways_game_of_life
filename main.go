@@ -17,7 +17,7 @@ func main() {
 	
 	for i := 0; i < num_cycles; i++ {
 		cycle(grid, i)
-		time.Sleep(500 * time.Millisecond)
+		time.Sleep(250 * time.Millisecond)
 	}
 }
 
