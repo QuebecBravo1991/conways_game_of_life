@@ -1,6 +1,8 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+)
 
 func main() {
 	width := 5
@@ -12,5 +14,7 @@ func main() {
 		grid[i] = make([]int, width)
 	}
 
-	fmt.Println(grid)
+	for i := range grid {
+			fmt.Println(grid[i])
+	}
 }
