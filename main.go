@@ -13,7 +13,7 @@ func main() {
 
 	num_cycles := 10
 
-	grid := generate_grid(width, height)
+	grid := randomize_grid(generate_grid(width, height))
 	
 	for i := 0; i < num_cycles; i++ {
 		cycle(grid, i)
@@ -22,29 +22,35 @@ func main() {
 }
 
 func cycle(grid [][]int, cycle_num int) {
-	sim_cycle()
+	// grid = sim_cycle()
 	print_grid(grid, cycle_num)
 }
 
-func sim_cycle() {
-}
+// func sim_cycle(grid [][]int) {
+// 	new_grid = make([][]int, h)
+//
+// }
 
 func generate_grid(h int, w int) [][]int {
-	r := rand.New(rand.NewSource(1))
-
 	new_grid := make([][]int, h)
 	
 	for i := range new_grid {
 		new_grid[i] = make([]int, w)
 	}
 	
-	for i := range new_grid {
-		for j := range new_grid[i] {
-			new_grid[i][j] = r.Intn(2)
+	return new_grid
+}
+
+func randomize_grid(grid [][]int) [][]int {
+	r := rand.New(rand.NewSource(1))
+	
+	for i := range grid {
+		for j := range grid[i] {
+			grid[i][j] = r.Intn(2)
 		}
 	}
 
-	return new_grid
+	return grid
 }
 
 func print_grid(grid [][]int, cycle_num int) {
