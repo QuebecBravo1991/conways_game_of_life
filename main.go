@@ -11,12 +11,22 @@ func main() {
 	width := 5
 	height := 5
 
+	num_cycles := 10
+
 	grid := generate_grid(width, height)
 	
-	for i := range [5]int{} {
-		print_grid(grid, i)
+	for i := 0; i < num_cycles; i++ {
+		cycle(grid, i)
 		time.Sleep(500 * time.Millisecond)
 	}
+}
+
+func cycle(grid [][]int, cycle_num int) {
+	sim_cycle()
+	print_grid(grid, cycle_num)
+}
+
+func sim_cycle() {
 }
 
 func generate_grid(h int, w int) [][]int {
@@ -37,8 +47,13 @@ func generate_grid(h int, w int) [][]int {
 	return new_grid
 }
 
-func print_grid(grid [][]int) {
+func print_grid(grid [][]int, cycle_num int) {
+	fmt.Print("\033[s")
+	
 	for i := range grid {
 			fmt.Println(grid[i])
 	}
+	
+	fmt.Println("Cycle:", cycle_num)
+	fmt.Print("\033[u")
 }
