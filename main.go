@@ -6,23 +6,34 @@ import (
 )
 
 func main() {
-	r := rand.New(rand.NewSource(1))
 
 	width := 5
 	height := 5
 
-	grid := make([][]int, height)
+	grid := generate_grid(width, height)
+
+	print_grid(grid)
+}
+
+func generate_grid(h int, w int) [][]int {
+	r := rand.New(rand.NewSource(1))
+
+	new_grid := make([][]int, h)
 	
-	for i := range grid {
-		grid[i] = make([]int, width)
+	for i := range new_grid {
+		new_grid[i] = make([]int, w)
 	}
 	
-	for i := range grid {
-		for j := range grid[i] {
-			grid[i][j] = r.Intn(2)
+	for i := range new_grid {
+		for j := range new_grid[i] {
+			new_grid[i][j] = r.Intn(2)
 		}
 	}
 
+	return new_grid
+}
+
+func print_grid(grid [][]int) {
 	for i := range grid {
 			fmt.Println(grid[i])
 	}
