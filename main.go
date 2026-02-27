@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"math/rand"
+	"time"
 )
 
 func main() {
@@ -11,8 +12,11 @@ func main() {
 	height := 5
 
 	grid := generate_grid(width, height)
-
-	print_grid(grid)
+	
+	for i := range [5]int{} {
+		print_grid(grid, i)
+		time.Sleep(500 * time.Millisecond)
+	}
 }
 
 func generate_grid(h int, w int) [][]int {
