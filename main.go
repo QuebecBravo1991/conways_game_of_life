@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"math/rand"
 	"time"
+	"strings"
 )
 
 func main() {
@@ -18,7 +19,7 @@ func main() {
 	for i := 0; i < num_cycles; i++ {
 		print_grid(grid, i)
 		grid = sim_cycle(grid)
-		time.Sleep(100 * time.Millisecond)
+		time.Sleep(75 * time.Millisecond)
 	}
 }
 
@@ -101,20 +102,19 @@ func randomize_grid(grid [][]int) {
 }
 
 func print_grid(grid [][]int, cycle_num int) {
-	fmt.Print("\033[s")
+	var b strings.Builder
+	fmt.Print("\033[H")
 
 	for i := range grid {
 		for j := range grid[i] {
 			if grid[i][j] == 1 {
-				fmt.Printf("\033[32m%d\033[0m ", grid[i][j])
+				b.WriteString("\033[32m\u2588\033[0m")
 			} else {
 
-				fmt.Printf("\033[31m%d\033[0m ", grid[i][j])
+				b.WriteString("\033[31m\u2588\033[0m")
 			}
 		}
-		fmt.Println()
+		b.WriteString("\n")
 	}
-
-	fmt.Println("Cycle:", cycle_num)
-	fmt.Print("\033[u")
+	fmt.Println("%s\nCycle: %d\n", b.String(), cycle_num)
 }
